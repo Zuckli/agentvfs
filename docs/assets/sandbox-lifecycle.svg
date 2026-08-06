@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img" aria-label="AgentVFS Sandbox View Projection Lifecycle">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="390" rx="16" fill="url(#bg3)"/>
+
+  <text x="40" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Sandbox View Projection &amp; Atomic CAS Commit</text>
+  <text x="40" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#94A3B8">Never bind-mount raw multi-tenant backing directories into untrusted containers. Materialize lease-guarded views instead.</text>
+
+  <!-- Step 1: prepareView -->
+  <g transform="translate(40, 94)">
+    <rect width="232" height="170" rx="12" fill="#172033" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="16" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">1. prepareView(ctx)</text>
+    <text x="16" y="50" font-family="system-ui, sans-serif" font-size="12" fill="#E2E8F0">Acquire active lease</text>
+    <text x="16" y="68" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#94A3B8">viewId + generation + lease</text>
+    <rect x="14" y="82" width="204" height="32" rx="6" fill="#0B1220" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="24" y="102" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#BAE6FD">sourceDir/  (Mount RO)</text>
+    <rect x="14" y="122" width="204" height="32" rx="6" fill="#0B1220" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="24" y="142" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FDE68A">workDir/    (Mount RW)</text>
+  </g>
+
+  <line x1="272" y1="179" x2="310" y2="179" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Untrusted Execution -->
+  <g transform="translate(314, 94)">
+    <rect width="224" height="170" rx="12" fill="#1E1B2E" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="16" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#C4B5FD">2. Sandbox Execution</text>
+    <text x="16" y="52" font-family="system-ui, sans-serif" font-size="12" fill="#E2E8F0">Bash / Python / Node / Docker</text>
+    <text x="16" y="74" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8">• Reads inputs from sourceDir</text>
+    <text x="16" y="94" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8">• Writes artifacts to workDir</text>
+    <text x="16" y="114" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8">• Writes scratch in .session/</text>
+    <text x="16" y="144" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#A78BFA">Zero access to other actors</text>
+  </g>
+
+  <!-- Branch arrows from Step 2 -->
+  <path d="M 538 145 L 592 145" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <text x="546" y="137" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#34D399">exit=0</text>
+
+  <path d="M 538 220 C 566 220, 566 300, 592 300" fill="none" stroke="#F87171" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <text x="540" y="256" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#F87171">exit≠0</text>
+
+  <!-- Step 3A: Success path (diffView + commitView) -->
+  <g transform="translate(596, 86)">
+    <rect width="318" height="156" rx="12" fill="#102420" stroke="#34D399" stroke-width="1.4"/>
+    <text x="16" y="25" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#34D399">3A. diffView → commitView (CAS)</text>
+    <text x="16" y="49" font-family="system-ui, sans-serif" font-size="11.5" fill="#D1FAE5">Pre-validation before ANY write:</text>
+    <text x="16" y="70" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8">✓ Re-check live AccessContext &amp; ACL</text>
+    <text x="16" y="89" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8">✓ Reject symlinks, hardlinks (nlink&gt;1), RO</text>
+    <text x="16" y="108" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8">✓ Compare baseline ETag (409 on conflict)</text>
+    <text x="16" y="128" font-family="system-ui, sans-serif" font-size="11.5" fill="#6EE7B7">→ Atomic commit formal paths + .session/</text>
+  </g>
+
+  <!-- Step 3B: Failure path (retainOnFailure) -->
+  <g transform="translate(596, 258)">
+    <rect width="318" height="92" rx="12" fill="#2A1418" stroke="#F87171" stroke-opacity="0.7" stroke-width="1.3"/>
+    <text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#FCA5A5">3B. Failure Path (retainOnFailure)</text>
+    <text x="16" y="47" font-family="system-ui, sans-serif" font-size="11.5" fill="#FECACA">• Blocks formal paths commit (VFS_PERMISSION_DENIED)</text>
+    <text x="16" y="68" font-family="system-ui, sans-serif" font-size="11.5" fill="#FDE68A">• Syncs .session/ logs so next turn can debug!</text>
+  </g>
+
+  <!-- Arrows to Step 4 -->
+  <path d="M 914 164 L 952 164" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M 914 304 C 938 304, 938 228, 952 228" fill="none" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 4: releaseView & gcViews -->
+  <g transform="translate(956, 110)">
+    <rect width="204" height="176" rx="12" fill="#172033" stroke="#6366F1" stroke-width="1.4"/>
+    <text x="16" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A5B4FC">4. release &amp; gcViews</text>
+    <text x="16" y="52" font-family="system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Clean release:</text>
+    <text x="16" y="70" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Clears view contents, reuses</text>
+    <text x="16" y="86" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">generation inode (warm Pod)</text>
+    <line x1="16" y1="102" x2="188" y2="102" stroke="#334155"/>
+    <text x="16" y="122" font-family="system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Crash / TTL expiry:</text>
+    <text x="16" y="140" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Rotates generation &amp; sweeps</text>
+    <text x="16" y="156" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">orphan dirs via LeaseStore</text>
+  </g>
+</svg>

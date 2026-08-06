@@ -1,0 +1,33 @@
+{
+  "name": "agentvfs",
+  "version": "0.1.0",
+  "description": "Plan 9 / OverlayFS-style virtual filesystem for AI agent harnesses with multi-directory unification, per-actor/session isolation, and sandbox lease projection.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@agentvfs/core": "0.1.0",
+    "@agentvfs/provider-fs": "0.1.0",
+    "@agentvfs/sandbox": "0.1.0",
+    "@agentvfs/tools": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zuckli/agentvfs.git",
+    "directory": "packages/agentvfs"
+  }
+}

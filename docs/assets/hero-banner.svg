@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="AgentVFS — Plan 9-style Virtual File System for AI Agent Harnesses">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+
+  <!-- Ambient radial glow -->
+  <circle cx="240" cy="160" r="140" fill="#38BDF8" fill-opacity="0.08"/>
+  <circle cx="980" cy="90" r="160" fill="#6366F1" fill-opacity="0.10"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accentGrad)"/>
+
+  <!-- Left Title Block -->
+  <g transform="translate(56, 62)">
+    <rect x="0" y="0" width="148" height="26" rx="13" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <circle cx="15" cy="13" r="4" fill="#34D399"/>
+    <text x="27" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#BAE6FD">AGENTVFS · V1</text>
+
+    <text x="0" y="84" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#F8FAFC">Agent<tspan fill="url(#accentGrad)">VFS</tspan></text>
+
+    <text x="2" y="120" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="500" fill="#CBD5E1">
+      Plan 9-style Virtual File System &amp; Sandbox Projection
+    </text>
+    <text x="2" y="146" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="500" fill="#94A3B8">
+      for AI Agent Harnesses
+    </text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="120" height="28" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+      <text x="60" y="18" text-anchor="middle" fill="#7DD3FC">0-Dep Kernel</text>
+
+      <rect x="130" y="0" width="142" height="28" rx="7" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.45"/>
+      <text x="201" y="18" text-anchor="middle" fill="#C7D2FE">Overlay &amp; ACL</text>
+
+      <rect x="282" y="0" width="148" height="28" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.45"/>
+      <text x="356" y="18" text-anchor="middle" fill="#6EE7B7">Sandbox CAS</text>
+
+      <rect x="440" y="0" width="132" height="28" rx="7" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.45"/>
+      <text x="506" y="18" text-anchor="middle" fill="#FDE68A">MCP + Tools</text>
+    </g>
+  </g>
+
+  <!-- Right Topology Illustration: Unified Tree -> Mount Table -> Physical / Virtual Backends -->
+  <g transform="translate(682, 42)">
+    <!-- Unified Logical Tree Card -->
+    <rect x="0" y="0" width="222" height="236" rx="12" fill="url(#cardGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">LOGICAL TREE (AGENT)</text>
+    <line x1="14" y1="36" x2="208" y2="36" stroke="#334155" stroke-width="1"/>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+      <text x="16" y="60" fill="#E2E8F0">/ (Overlay Root)</text>
+      <text x="24" y="84" fill="#A5B4FC">├── draft.md</text>
+      <text x="155" y="84" font-size="10" fill="#818CF8">private</text>
+      <text x="24" y="108" fill="#7DD3FC">├── handbook.md</text>
+      <text x="155" y="108" font-size="10" fill="#38BDF8">shared</text>
+      <text x="24" y="132" fill="#FDE68A">├── skills/</text>
+      <text x="155" y="132" font-size="10" fill="#FBBF24">RO</text>
+      <text x="24" y="156" fill="#6EE7B7">├── sources/</text>
+      <text x="155" y="156" font-size="10" fill="#34D399">SPI</text>
+      <rect x="14" y="172" width="194" height="48" rx="7" fill="#0B1220" stroke="#475569" stroke-dasharray="4 3"/>
+      <text x="24" y="192" fill="#94A3B8">└── .session/</text>
+      <text x="136" y="192" font-size="10" fill="#64748B">hidden</text>
+      <text x="24" y="210" font-size="10.5" fill="#64748B">root-session scratch</text>
+    </g>
+
+    <!-- Connector curves -->
+    <g fill="none" stroke-width="1.6" stroke-linecap="round">
+      <path d="M 222 80 C 254 80, 254 34, 286 34" stroke="#818CF8" stroke-opacity="0.85"/>
+      <path d="M 222 104 C 254 104, 254 92, 286 92" stroke="#38BDF8" stroke-opacity="0.85"/>
+      <path d="M 222 146 C 254 146, 254 150, 286 150" stroke="#34D399" stroke-opacity="0.85"/>
+      <path d="M 222 194 C 254 194, 254 208, 286 208" stroke="#F59E0B" stroke-opacity="0.85"/>
+    </g>
+
+    <!-- Physical & Virtual Mount Targets -->
+    <g transform="translate(286, 6)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <rect x="0" y="0" width="180" height="46" rx="9" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.55"/>
+      <text x="14" y="20" font-size="11.5" font-weight="700" fill="#C7D2FE">ScopedLocalDir</text>
+      <text x="14" y="36" font-size="10.5" fill="#94A3B8">HMAC(actor, scope)</text>
+
+      <rect x="0" y="58" width="180" height="46" rx="9" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.55"/>
+      <text x="14" y="78" font-size="11.5" font-weight="700" fill="#BAE6FD">LocalDir / Shared</text>
+      <text x="14" y="94" font-size="10.5" fill="#94A3B8">RO + Explicit Promote</text>
+
+      <rect x="0" y="116" width="180" height="46" rx="9" fill="#1E293B" stroke="#34D399" stroke-opacity="0.55"/>
+      <text x="14" y="136" font-size="11.5" font-weight="700" fill="#A7F3D0">VfsProvider SPI</text>
+      <text x="14" y="152" font-size="10.5" fill="#94A3B8">Memory / Custom / S3*</text>
+
+      <rect x="0" y="174" width="180" height="46" rx="9" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.55"/>
+      <text x="14" y="194" font-size="11.5" font-weight="700" fill="#FDE68A">Sandbox Projection</text>
+      <text x="14" y="210" font-size="10.5" fill="#94A3B8">RO+RW View + CAS</text>
+    </g>
+  </g>
+</svg>

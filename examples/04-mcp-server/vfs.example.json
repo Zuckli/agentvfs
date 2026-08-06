@@ -1,0 +1,51 @@
+{
+  "privateSalt": "replace-with-your-secret-salt",
+  "context": {
+    "workspaceId": "local-workspace",
+    "principalId": "developer",
+    "principalKind": "user",
+    "scopeId": "default",
+    "rootSessionId": "session-1"
+  },
+  "mounts": [
+    {
+      "kind": "overlay",
+      "id": "workspace",
+      "prefix": "",
+      "writePolicy": "edit-in-place-or-upper",
+      "layers": [
+        {
+          "id": "private",
+          "rootDir": "./data/private",
+          "scopeBy": "actor-scope",
+          "scopeTag": "private"
+        },
+        {
+          "id": "shared",
+          "rootDir": "./data/shared",
+          "readonly": true,
+          "promoteTarget": true,
+          "scopeTag": "shared"
+        }
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": "scratch",
+      "prefix": ".session",
+      "rootDir": "./data/scratch",
+      "scopeBy": "root-session",
+      "hidden": true,
+      "promoteTarget": false,
+      "scopeTag": "scratch"
+    },
+    {
+      "kind": "direct",
+      "id": "skills",
+      "prefix": "skills",
+      "rootDir": "./data/skills",
+      "readonly": true,
+      "scopeTag": "skills"
+    }
+  ]
+}
