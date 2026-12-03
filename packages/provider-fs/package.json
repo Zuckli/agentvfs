@@ -1,0 +1,30 @@
+{
+  "name": "@agentvfs/provider-fs",
+  "version": "0.1.0",
+  "description": "Local multi-directory and HMAC-scoped isolated filesystem providers for AgentVFS with symlink confinement, atomic writes, quotas, and TTL GC.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@agentvfs/core": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zuckli/agentvfs.git",
+    "directory": "packages/provider-fs"
+  }
+}

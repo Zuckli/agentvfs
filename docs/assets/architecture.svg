@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="AgentVFS Layered Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="540" rx="16" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="40" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">AgentVFS Layered Architecture</text>
+  <text x="40" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#94A3B8">Strict dependency flow: Harnesses / MCP → Tools &amp; Sandbox → Zero-Dep VFS Kernel → Pluggable VfsProvider SPI</text>
+
+  <!-- Layer 1: Harnesses & Transports -->
+  <g transform="translate(40, 86)">
+    <rect width="1120" height="74" rx="12" fill="#172033" stroke="#334155" stroke-width="1.2"/>
+    <text x="18" y="25" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#94A3B8">LAYER 1 · AGENT HARNESSES &amp; TRANSPORTS</text>
+    <g transform="translate(18, 36)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="164" height="28" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="82" y="18" text-anchor="middle" fill="#E2E8F0">Vercel AI SDK</text>
+
+      <rect x="178" y="0" width="142" height="28" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="249" y="18" text-anchor="middle" fill="#E2E8F0">Mastra</text>
+
+      <rect x="334" y="0" width="150" height="28" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="409" y="18" text-anchor="middle" fill="#E2E8F0">Pi / EvoCrew</text>
+
+      <rect x="498" y="0" width="194" height="28" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="595" y="18" text-anchor="middle" fill="#E2E8F0">OpenAI Function Tools</text>
+
+      <rect x="706" y="0" width="378" height="28" rx="6" fill="#1E1B4B" stroke="#818CF8"/>
+      <text x="895" y="18" text-anchor="middle" fill="#C7D2FE">@agentvfs/mcp (stdio + Streamable HTTP · Claude / Cursor / Python)</text>
+    </g>
+  </g>
+
+  <!-- Down arrows L1 -> L2 -->
+  <line x1="340" y1="160" x2="340" y2="184" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="870" y1="160" x2="870" y2="184" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Tools + Sandbox Projection -->
+  <g transform="translate(40, 188)">
+    <!-- Left: @agentvfs/tools -->
+    <rect x="0" y="0" width="548" height="96" rx="12" fill="#172033" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="18" y="25" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">@agentvfs/tools — HARNESS-AGNOSTIC LLM TOOLS</text>
+    <text x="18" y="47" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#E2E8F0">LS · Read · Write · Edit · MultiEdit · Glob · Grep · Promote</text>
+    <text x="18" y="70" font-family="system-ui, sans-serif" font-size="12" fill="#94A3B8">Structured self-recovery hints · Host path scrubbing · Zod + JSON Schema Draft-7</text>
+
+    <!-- Right: @agentvfs/sandbox -->
+    <rect x="572" y="0" width="548" height="96" rx="12" fill="#172033" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="590" y="25" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#FBBF24">@agentvfs/sandbox — VIEW PROJECTION LIFECYCLE</text>
+    <text x="590" y="47" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#E2E8F0">prepareView → diffView → commitView → releaseView → gcViews</text>
+    <text x="590" y="70" font-family="system-ui, sans-serif" font-size="12" fill="#94A3B8">split-ro-work / single-work · Lease &amp; Generation · All-or-Nothing CAS · retainOnFailure</text>
+  </g>
+
+  <!-- Down arrows L2 -> L3 -->
+  <line x1="314" y1="284" x2="314" y2="308" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  <line x1="886" y1="284" x2="886" y2="308" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+
+  <!-- Layer 3: @agentvfs/core Kernel -->
+  <g transform="translate(40, 312)">
+    <rect width="1120" height="96" rx="12" fill="#0F1D36" stroke="#6366F1" stroke-width="1.5"/>
+    <text x="18" y="25" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A5B4FC">@agentvfs/core — ZERO-DEPENDENCY VIRTUAL FILE SYSTEM KERNEL</text>
+
+    <g transform="translate(18, 38)" font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+      <rect x="0" y="0" width="170" height="44" rx="7" fill="#0B1220" stroke="#4F46E5"/>
+      <text x="85" y="19" text-anchor="middle" fill="#E0E7FF" font-weight="600">Mount Table</text>
+      <text x="85" y="35" text-anchor="middle" font-size="10" fill="#94A3B8">Longest-Prefix · Hidden</text>
+
+      <rect x="182" y="0" width="176" height="44" rx="7" fill="#0B1220" stroke="#4F46E5"/>
+      <text x="270" y="19" text-anchor="middle" fill="#E0E7FF" font-weight="600">Overlay / Union</text>
+      <text x="270" y="35" text-anchor="middle" font-size="10" fill="#94A3B8">Shadowing · CoW · Promote</text>
+
+      <rect x="370" y="0" width="176" height="44" rx="7" fill="#0B1220" stroke="#4F46E5"/>
+      <text x="458" y="19" text-anchor="middle" fill="#E0E7FF" font-weight="600">AccessPolicy</text>
+      <text x="458" y="35" text-anchor="middle" font-size="10" fill="#94A3B8">Principal · Scope · Grants</text>
+
+      <rect x="558" y="0" width="166" height="44" rx="7" fill="#0B1220" stroke="#4F46E5"/>
+      <text x="641" y="19" text-anchor="middle" fill="#E0E7FF" font-weight="600">CAS &amp; Stable ID</text>
+      <text x="641" y="35" text-anchor="middle" font-size="10" fill="#94A3B8">sha256 ETag · vfs1:...</text>
+
+      <rect x="736" y="0" width="170" height="44" rx="7" fill="#0B1220" stroke="#4F46E5"/>
+      <text x="821" y="19" text-anchor="middle" fill="#E0E7FF" font-weight="600">Path &amp; Glob/Grep</text>
+      <text x="821" y="35" text-anchor="middle" font-size="10" fill="#94A3B8">Traversal-Safe · Budgeted</text>
+
+      <rect x="918" y="0" width="166" height="44" rx="7" fill="#0B1220" stroke="#34D399"/>
+      <text x="1001" y="19" text-anchor="middle" fill="#A7F3D0" font-weight="600">VfsProvider SPI</text>
+      <text x="1001" y="35" text-anchor="middle" font-size="10" fill="#94A3B8">Capabilities Matrix</text>
+    </g>
+  </g>
+
+  <!-- Down arrows L3 -> L4 -->
+  <line x1="205" y1="408" x2="205" y2="430" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <line x1="560" y1="408" x2="560" y2="430" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <line x1="940" y1="408" x2="940" y2="430" stroke="#64748B" stroke-dasharray="4 3" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Providers -->
+  <g transform="translate(40, 434)">
+    <!-- Built-in V1 Providers -->
+    <rect x="0" y="0" width="746" height="84" rx="12" fill="#132220" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="18" y="23" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#34D399">BUILT-IN IN V1 · @agentvfs/provider-fs &amp; @agentvfs/core</text>
+
+    <g transform="translate(18, 34)" font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+      <rect x="0" y="0" width="224" height="38" rx="6" fill="#0B1220" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="12" y="16" fill="#D1FAE5" font-weight="600">LocalDirProvider</text>
+      <text x="12" y="31" font-size="10" fill="#94A3B8">O_NOFOLLOW · Atomic Rename</text>
+
+      <rect x="238" y="0" width="260" height="38" rx="6" fill="#0B1220" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="250" y="16" fill="#D1FAE5" font-weight="600">ScopedLocalDirProvider</text>
+      <text x="250" y="31" font-size="10" fill="#94A3B8">HMAC Isolation · Quotas · TTL GC</text>
+
+      <rect x="512" y="0" width="198" height="38" rx="6" fill="#0B1220" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="524" y="16" fill="#D1FAE5" font-weight="600">MemoryProvider</text>
+      <text x="524" y="31" font-size="10" fill="#94A3B8">In-Memory CAS &amp; Evals</text>
+    </g>
+
+    <!-- Pluggable / Roadmap Heterogeneous Providers -->
+    <rect x="768" y="0" width="352" height="84" rx="12" fill="#172033" stroke="#64748B" stroke-dasharray="5 4" stroke-width="1.2"/>
+    <text x="786" y="23" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#94A3B8">EXTENSIBLE VIA VfsProvider SPI (ROADMAP)</text>
+    <g transform="translate(786, 36)" font-family="ui-monospace, Menlo, monospace" font-size="11">
+      <rect x="0" y="0" width="74" height="32" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="37" y="20" text-anchor="middle" fill="#CBD5E1">S3 / OSS</text>
+
+      <rect x="82" y="0" width="84" height="32" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="124" y="20" text-anchor="middle" fill="#CBD5E1">Postgres</text>
+
+      <rect x="174" y="0" width="54" height="32" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="201" y="20" text-anchor="middle" fill="#CBD5E1">Git</text>
+
+      <rect x="236" y="0" width="80" height="32" rx="6" fill="#0F172A" stroke="#475569"/>
+      <text x="276" y="20" text-anchor="middle" fill="#CBD5E1">HTTP/API</text>
+    </g>
+  </g>
+</svg>

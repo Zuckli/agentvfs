@@ -1,0 +1,27 @@
+{
+  "name": "@agentvfs/core",
+  "version": "0.1.0",
+  "description": "Zero-dependency virtual filesystem kernel for AI agent harnesses: Mount Table, Overlay/Union, VfsProvider SPI, AccessPolicy, CAS, and Promote.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zuckli/agentvfs.git",
+    "directory": "packages/core"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@agentvfs/mcp",
+  "version": "0.1.0",
+  "description": "Thin MCP Server (stdio and Streamable HTTP) exposing AgentVFS unified mounts to any MCP-compatible agent harness.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agentvfs-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@agentvfs/core": "0.1.0",
+    "@agentvfs/provider-fs": "0.1.0",
+    "@agentvfs/tools": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^4.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zuckli/agentvfs.git",
+    "directory": "packages/mcp"
+  }
+}

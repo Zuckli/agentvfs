@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/provider-fs" },
+    { "path": "./packages/sandbox" },
+    { "path": "./packages/tools" },
+    { "path": "./packages/mcp" },
+    { "path": "./packages/agentvfs" }
+  ]
+}
